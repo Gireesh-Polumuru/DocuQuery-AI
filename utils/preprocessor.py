@@ -23,9 +23,9 @@ MIN_CHUNK_LEN = 30    # discard chunks shorter than this (words)
 def clean_text(text: str) -> str:
     """
     Normalise raw extracted text:
-      - Collapse multiple blank lines / excessive whitespace.
-      - Remove non-printable characters.
-      - Fix hyphenated line-breaks common in PDFs.
+    - Collapse multiple blank lines / excessive whitespace.
+    - Remove non-printable characters.
+    - Fix hyphenated line-breaks common in PDFs.
     """
     if not text:
         return ""
@@ -46,8 +46,8 @@ def clean_text(text: str) -> str:
 
 
 def chunk_text(text: str,
-               chunk_size: int = CHUNK_SIZE,
-               overlap: int = CHUNK_OVERLAP) -> List[str]:
+                chunk_size: int = CHUNK_SIZE,
+                overlap: int = CHUNK_OVERLAP) -> List[str]:
     """
     Split cleaned text into overlapping word-based chunks.
 

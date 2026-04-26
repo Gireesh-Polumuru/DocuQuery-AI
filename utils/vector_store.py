@@ -211,3 +211,12 @@ class VectorStore:
     @property
     def file_types(self) -> List[str]:
         return list({m["file_type"] for m in self.metadata})
+
+    def get_document_text(self, doc_name: str) -> str:
+        """
+        Reconstructs the full text of a document from its chunks.
+        """
+        chunks = [m for m in self.metadata if m["doc_name"] == doc_name]
+        chunks.sort(key=lambda x: x["chunk_idx"])
+        return " ".join([c["text"] for c in chunks])
+

@@ -40,8 +40,8 @@ def load_model() -> SentenceTransformer:
 
 
 def embed_chunks(chunks: List[str],
-                 batch_size: int = 64,
-                 show_progress: bool = False) -> np.ndarray:
+                batch_size: int = 64,
+                show_progress: bool = False) -> np.ndarray:
     """
     Encode a list of text chunks into L2-normalised embedding vectors.
 
