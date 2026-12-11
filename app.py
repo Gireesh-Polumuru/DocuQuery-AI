@@ -213,7 +213,14 @@ def init_session_state():
         }
         
     if "gemini_api_key" not in st.session_state:
-        st.session_state.gemini_api_key = ""
+        # Read the shared key from Streamlit Cloud Secrets (never hard-code it).
+        try:
+            configured_key = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY", ""))
+        except Exception:
+            # st.secrets may be unavailable when running locally without secrets.toml.
+            configured_key = os.getenv("GEMINI_API_KEY", "")
+        st.session_state.gemini_api_key = configured_key.strip()
+
     if "gemini_model" not in st.session_state:
         st.session_state.gemini_model = "gemini-2.5-flash"
         
@@ -275,13 +282,12 @@ with st.sidebar:
     st.divider()
     
     # Gemini Configuration
-    st.markdown("### 🔑 Gemini API Key")
-    st.markdown("Enter your API Key to enable AI capabilities.")
-    api_key_input = st.text_input("Enter Google Gemini API Key", value=st.session_state.gemini_api_key, type="password")
-    if api_key_input != st.session_state.gemini_api_key:
-        st.session_state.gemini_api_key = api_key_input
-        st.rerun()
-        
+    st.markdown("### 🔑 Gemini API")
+    if st.session_state.gemini_api_key:
+        st.success("Gemini API key securely loaded from app settings.")
+    else:
+        st.warning("Gemini API key is not configured. Add GEMINI_API_KEY in Streamlit Cloud → Manage app → Settings → Secrets.")
+
     model_input = st.selectbox("Select Gemini Model", ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"], index=["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].index(st.session_state.gemini_model if st.session_state.gemini_model in ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"] else "gemini-2.5-flash"))
     if model_input != st.session_state.gemini_model:
         st.session_state.gemini_model = model_input
